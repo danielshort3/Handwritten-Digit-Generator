@@ -2,12 +2,34 @@
 
 This repository contains a project aimed at training a Variational Autoencoder (VAE) on the MNIST dataset. The project includes data preparation, model definition, training and evaluation procedures, and various visualizations and analyses of the results.
 
+## Quick start
+
+View the [saved latent-space animation](./latent_grid_walk.gif) to see how decoded digits change as the latent coordinates move. The [generator notebook](./handwritten_digit_generator.ipynb) includes the architecture, training code and saved visualizations. Both previews open directly on GitHub.
+
+To check the decoder on CPU, open the notebook in a Python kernel with PyTorch. Run **Hyperparameters**, then these imports and the `class VAE` cell under **Model Architecture**.
+
+```python
+import torch
+from torch import nn
+from torch.nn import functional as F
+```
+
+Run this next cell to pass one 20-dimensional vector through the decoder.
+
+```python
+with torch.inference_mode():
+    image = VAE().eval().decode(torch.zeros(1, LATENT_DIM))
+print(tuple(image.shape))
+```
+
+The output `(1, 1, 28, 28)` is one grayscale digit-sized image. This checks the decoder's dimensions with newly initialized weights. The animation shows saved model output.
+
 ## Table of Contents
 
 - [Introduction](#introduction)
 - [Model Architecture](#model-architecture)
-- [Installation](#installation)
-- [Usage](#usage)
+- [Quick start](#quick-start)
+- [Revisiting the experiment](#revisiting-the-experiment)
 - [Visualizations](#visualizations)
 - [Data Analysis](#data-analysis)
 - [Error Analysis](#error-analysis)
@@ -23,32 +45,15 @@ The VAE consists of an encoder and a decoder:
 - **Decoder:** Three transposed convolutional layers to reconstruct images from the latent space.
 - **Reparameterization Trick:** Used to sample from the latent space during training.
 
-## Installation
+## Revisiting the experiment
 
-1. Clone the repository:
-    ```bash
-    git clone https://github.com/danielshort3/handwritten-digit-generator.git
-    cd handwritten-digit-generator
-    ```
+The original MNIST files are in [data/MNIST/raw](./data/MNIST/raw). To use them offline, run the notebook from the repository root and set `download=False` in both `datasets.MNIST` calls. The **Model Training** section starts the training loop. **Model Saving and Loading** writes the model to [model/VAE.pth](./model/VAE.pth) before loading it again.
 
-2. Install the required packages (make sure you have `pip` installed):
-    ```bash
-    pip install torch torchvision tqdm matplotlib scikit-learn
-    ```
-
-## Usage
-
-1. Run the code from beginning to end to train the model using `Variational_Autoencoder.ipynb` notebook.
-2. After training, the notebook includes various sections for:
-   - Visualizing the original and reconstructed images.
-   - Exploring the latent space with dimensionality reduction techniques (PCA, t-SNE, UMAP).
-   - Performing clustering analysis (HDBSCAN, DBSCAN).
-   - Generating new images by sampling the latent space.
-   - Analyzing reconstruction errors.
+The later clustering and dimensionality-reduction cells import RAPIDS cuML and require a compatible GPU environment. The saved notebook records a missing-`cuml` error at HDBSCAN, with no saved results in the following analysis cells.
 
 ## Visualizations
 
-The notebook provides visualizations such as:
+The notebook includes the following plotting examples.
 - Original and reconstructed images.
 - Latent space representations with PCA, t-SNE, and UMAP.
 - Generated images by sampling from the latent space.
@@ -69,4 +74,4 @@ Error analysis includes:
 - Randomly selecting and displaying images with their reconstruction errors.
 - Calculating and displaying average reconstruction error per digit.
 
-For detailed explanations and visualizations, refer to the `Variational_Autoencoder.ipynb` notebook.
+For the implementation and saved outputs, see the [generator notebook](./handwritten_digit_generator.ipynb).
