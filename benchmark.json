@@ -1,0 +1,54 @@
+{
+  "model_sha256": "7a7c5e63f173adbe6737246cd10c948a40413c2121c319968f26f1b5241af2f6",
+  "torch": "2.15.0+cpu",
+  "images": 10000,
+  "seed": 42,
+  "scope": "Historical checkpoint selected with test loss. Descriptive replay only.",
+  "posterior_mean_pixel_mse": 0.006243,
+  "training_mean_image_mse": 0.06747007,
+  "by_digit": {
+    "0": {
+      "n": 980,
+      "mse": 0.00718565
+    },
+    "1": {
+      "n": 1135,
+      "mse": 0.00261694
+    },
+    "2": {
+      "n": 1032,
+      "mse": 0.00753124
+    },
+    "3": {
+      "n": 1010,
+      "mse": 0.00672615
+    },
+    "4": {
+      "n": 982,
+      "mse": 0.00610027
+    },
+    "5": {
+      "n": 892,
+      "mse": 0.00740573
+    },
+    "6": {
+      "n": 958,
+      "mse": 0.00626382
+    },
+    "7": {
+      "n": 1028,
+      "mse": 0.00494414
+    },
+    "8": {
+      "n": 974,
+      "mse": 0.00870375
+    },
+    "9": {
+      "n": 1009,
+      "mse": 0.00564423
+    }
+  },
+  "pairs": 5000,
+  "prior_pair_mse": 0.10620954,
+  "observed_pair_mse": 0.13411662
+}
